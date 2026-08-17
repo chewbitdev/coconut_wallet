@@ -60,6 +60,7 @@ dependencies:
   screen_capture_event: ^1.2.0
   crypto: ^3.0.3
   local_auth: ^2.2.0
+  nfc_manager: ^3.5.1
   path: ^1.9.0
   web_socket_channel: ^3.0.3
   uuid: ^4.4.0
@@ -279,6 +280,7 @@ flutter:
     - assets/svg/keystone.svg
     - assets/svg/cold-card.svg
     - assets/svg/krux.svg
+    - assets/svg/nfc-card.svg
     - assets/svg/zpub.svg
     - assets/svg/copy.svg
     - assets/svg/lock.svg
@@ -333,3 +335,9 @@ flutter:
       fonts:
         - asset: assets/fonts/Pretendard-Bold.ttf
         - asset: assets/fonts/Pretendard-Regular.ttf
+
+dependency_overrides:
+  # Patched: skip the NDEF status probe for iso7816 tags, which silently
+  # drops onDiscovered for non-NDEF smart card applets (our NFC signer).
+  nfc_manager:
+    path: third_party/nfc_manager-3.5.1-patched

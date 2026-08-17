@@ -30,6 +30,12 @@
 	<string>Camera access is required for QR code scanning.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Face ID is required to unlock the app.</string>
+	<key>NFCReaderUsageDescription</key>
+	<string>NFC access is required to communicate with your NFC signing device.</string>
+	<key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
+	<array>
+		<string>F0434F434F4E5554</string>
+	</array>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

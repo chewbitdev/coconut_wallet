@@ -611,7 +611,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = B4QCD2QSS8;
+				DEVELOPMENT_TEAM = 654D6P7WH4;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "코코넛 월렛";
@@ -623,7 +623,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet;
+				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet.nfc.mainnet;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -755,8 +755,9 @@
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconBirthDay;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = B4QCD2QSS8;
+				DEVELOPMENT_TEAM = 654D6P7WH4;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "코코넛 월렛";
@@ -768,7 +769,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 3.1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet;
+				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet.nfc.mainnet;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -869,8 +870,9 @@
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconRegtest;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconRegtest;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = 4;
-				DEVELOPMENT_TEAM = B4QCD2QSS8;
+				DEVELOPMENT_TEAM = 654D6P7WH4;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "코코넛 월렛";
@@ -882,7 +884,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet.regtest;
+				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet.regtest.nfc;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -982,7 +984,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = B4QCD2QSS8;
+				DEVELOPMENT_TEAM = 654D6P7WH4;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "코코넛 월렛";
@@ -994,7 +996,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.4.6;
-				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet;
+				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet.nfc.mainnet;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1091,7 +1093,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = B4QCD2QSS8;
+				DEVELOPMENT_TEAM = 654D6P7WH4;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "코코넛 월렛";
@@ -1103,7 +1105,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 3.3.1;
-				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet.regtest;
+				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet.regtest.nfc;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1196,8 +1198,9 @@
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconBirthDay;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = 4;
-				DEVELOPMENT_TEAM = B4QCD2QSS8;
+				DEVELOPMENT_TEAM = 654D6P7WH4;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "코코넛 월렛";
@@ -1209,7 +1212,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 3.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet;
+				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet.nfc.mainnet;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1302,8 +1305,9 @@
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconBirthDay;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconRegtest;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = B4QCD2QSS8;
+				DEVELOPMENT_TEAM = 654D6P7WH4;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "코코넛 월렛";
@@ -1315,7 +1319,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet.regtest;
+				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet.regtest.nfc;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1470,8 +1474,9 @@
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconBirthDay;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = B4QCD2QSS8;
+				DEVELOPMENT_TEAM = 654D6P7WH4;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "코코넛 월렛";
@@ -1483,7 +1488,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet;
+				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet.nfc.mainnet;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1506,8 +1511,9 @@
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconRegtest;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = B4QCD2QSS8;
+				DEVELOPMENT_TEAM = 654D6P7WH4;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "코코넛 월렛";
@@ -1519,7 +1525,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet;
+				PRODUCT_BUNDLE_IDENTIFIER = onl.coconut.wallet.nfc.mainnet;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
