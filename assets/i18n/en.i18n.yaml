@@ -274,6 +274,7 @@ wallet_add_scanner_screen:
   seed_signer: "SeedSigner"
   cold_card: "Coldcard"
   krux: "Krux"
+  nfc_card: "NFC Card/Ring"
   self: "Enter Wallet Info"
   self_description: "Add a watch-only wallet using information from another app."
   select: "Select"
@@ -1112,6 +1113,7 @@ third_party:
   seed_signer: "SeedSigner"
   cold_card: "Coldcard"
   krux: "Krux"
+  nfc_card: "NFC Card"
   extended_public_keys:
     zpub: "zpub"
     vpub: "vpub"
