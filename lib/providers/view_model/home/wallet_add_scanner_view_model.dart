@@ -26,9 +26,17 @@ class WalletAddScannerViewModel extends ChangeNotifier {
   final PreferenceProvider _preferenceProvider;
   late final IQrScanDataHandler _qrDataHandler;
 
-  WalletAddScannerViewModel(this._walletImportSource, this._walletProvider, this._preferenceProvider) {
+  WalletAddScannerViewModel(
+    this._walletImportSource,
+    this._walletProvider,
+    this._preferenceProvider,
+  ) {
     const methodName = 'constructor';
-    FileLogger.log(className, methodName, 'WalletAddScannerViewModel created for ${_walletImportSource.name}');
+    FileLogger.log(
+      className,
+      methodName,
+      'WalletAddScannerViewModel created for ${_walletImportSource.name}',
+    );
 
     switch (_walletImportSource) {
       case WalletImportSource.coconutVault:
@@ -36,10 +44,14 @@ class WalletAddScannerViewModel extends ChangeNotifier {
         break;
       case WalletImportSource.keystone:
       case WalletImportSource.jade:
-        _qrDataHandler = BcUrQrScanDataHandler(expectedUrType: [UrType.cryptoAccount, UrType.accountDescriptor]);
+        _qrDataHandler = BcUrQrScanDataHandler(
+          expectedUrType: [UrType.cryptoAccount, UrType.accountDescriptor],
+        );
         break;
       case WalletImportSource.seedSigner:
-        _qrDataHandler = ComposedScanDataHandler(expectedUrType: [UrType.cryptoAccount, UrType.accountDescriptor]);
+        _qrDataHandler = ComposedScanDataHandler(
+          expectedUrType: [UrType.cryptoAccount, UrType.accountDescriptor],
+        );
         break;
       case WalletImportSource.krux:
         _qrDataHandler = DescriptorQrScanDataHandler();
@@ -47,6 +59,8 @@ class WalletAddScannerViewModel extends ChangeNotifier {
       case WalletImportSource.coldCard:
         _qrDataHandler = BbQrScanDataHandler();
         break;
+      case WalletImportSource.nfcCard:
+        throw UnsupportedError('NFC 카드는 QR 스캐너가 아닌 /nfc-wallet-add 화면을 사용합니다.');
       case WalletImportSource.extendedPublicKey:
       case WalletImportSource.descriptor:
         _qrDataHandler = ComposedScanDataHandler2();
@@ -58,7 +72,8 @@ class WalletAddScannerViewModel extends ChangeNotifier {
 
   bool get isExtendedPublicKeyScanned =>
       _walletImportSource == WalletImportSource.extendedPublicKey &&
-      (_qrDataHandler as ComposedScanDataHandler2).selectedHandler is ExtendedPublicKeyQrScanDataHandler;
+      (_qrDataHandler as ComposedScanDataHandler2).selectedHandler
+          is ExtendedPublicKeyQrScanDataHandler;
   int? get fakeBalanceTotalAmount => _preferenceProvider.fakeBalanceTotalAmount;
 
   Future<ResultOfSyncFromVault> addWallet(
@@ -103,7 +118,11 @@ class WalletAddScannerViewModel extends ChangeNotifier {
       walletImportSource,
       _walletProvider.walletItemList.map((e) => e.name).toList(),
     );
-    final wallet = _walletAddService.createWalletFromUR(walletImportSource: walletImportSource, ur: ur, name: name);
+    final wallet = _walletAddService.createWalletFromUR(
+      walletImportSource: walletImportSource,
+      ur: ur,
+      name: name,
+    );
     return await _walletProvider.syncFromThirdParty(wallet);
   }
 
@@ -127,12 +146,19 @@ class WalletAddScannerViewModel extends ChangeNotifier {
     return await _walletProvider.syncFromThirdParty(wallet);
   }
 
-  Future<ResultOfSyncFromVault> _addBbQrWallet(WalletImportSource walletImportSource, Map<String, dynamic> json) async {
+  Future<ResultOfSyncFromVault> _addBbQrWallet(
+    WalletImportSource walletImportSource,
+    Map<String, dynamic> json,
+  ) async {
     final name = getNextThirdPartyWalletName(
       walletImportSource,
       _walletProvider.walletItemList.map((e) => e.name).toList(),
     );
-    final wallet = _walletAddService.createBbQrWallet(walletImportSource: walletImportSource, json: json, name: name);
+    final wallet = _walletAddService.createBbQrWallet(
+      walletImportSource: walletImportSource,
+      json: json,
+      name: name,
+    );
     return await _walletProvider.syncFromThirdParty(wallet);
   }
 

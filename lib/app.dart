@@ -52,7 +52,10 @@ import 'package:coconut_wallet/screens/wallet_detail/utxo_detail_screen.dart';
 import 'package:coconut_wallet/screens/wallet_detail/utxo_list_screen.dart';
 import 'package:coconut_wallet/screens/wallet_detail/utxo_merge/utxo_merge_screen.dart';
 import 'package:coconut_wallet/screens/wallet_detail/utxo_tag_crud_screen.dart';
+import 'package:coconut_wallet/screens/home/nfc_wallet_add_screen.dart';
+import 'package:coconut_wallet/screens/home/nfc_card_setup_screen.dart';
 import 'package:coconut_wallet/screens/home/wallet_add_scanner_screen.dart';
+import 'package:coconut_wallet/screens/send/nfc_psbt_sign_screen.dart';
 import 'package:coconut_wallet/screens/wallet_detail/utxo_overview_screen.dart';
 import 'package:coconut_wallet/screens/wallet_detail/taproot_wallet_backup_data_screen.dart';
 import 'package:coconut_wallet/screens/wallet_detail/wallet_backup_data_screen.dart';
@@ -119,17 +122,26 @@ class _CoconutWalletAppState extends State<CoconutWalletApp> {
         ),
 
         // Repository 등록 - Provider보다 먼저 등록해야 함
-        Provider<AddressRepository>(create: (context) => AddressRepository(context.read<RealmManager>())),
-        Provider<TransactionRepository>(create: (context) => TransactionRepository(context.read<RealmManager>())),
+        Provider<AddressRepository>(
+          create: (context) => AddressRepository(context.read<RealmManager>()),
+        ),
+        Provider<TransactionRepository>(
+          create: (context) => TransactionRepository(context.read<RealmManager>()),
+        ),
         Provider<UtxoRepository>(create: (context) => UtxoRepository(context.read<RealmManager>())),
         Provider<TransactionDraftRepository>(
           create: (context) => TransactionDraftRepository(context.read<RealmManager>()),
         ),
         Provider<WalletRepository>(
           create:
-              (context) => WalletRepository(context.read<RealmManager>(), context.read<TransactionDraftRepository>()),
+              (context) => WalletRepository(
+                context.read<RealmManager>(),
+                context.read<TransactionDraftRepository>(),
+              ),
         ),
-        Provider<SubscriptionRepository>(create: (context) => SubscriptionRepository(context.read<RealmManager>())),
+        Provider<SubscriptionRepository>(
+          create: (context) => SubscriptionRepository(context.read<RealmManager>()),
+        ),
         Provider<WalletPreferencesRepository>(
           create: (context) => WalletPreferencesRepository(context.read<RealmManager>()),
         ),
@@ -146,11 +158,19 @@ class _CoconutWalletAppState extends State<CoconutWalletApp> {
         ),
 
         ChangeNotifierProvider<PriceProvider>(
-          create: (context) => PriceProvider(context.read<ConnectivityProvider>(), context.read<PreferenceProvider>()),
+          create:
+              (context) => PriceProvider(
+                context.read<ConnectivityProvider>(),
+                context.read<PreferenceProvider>(),
+              ),
         ),
 
-        ChangeNotifierProvider(create: (context) => UtxoTagProvider(context.read<UtxoRepository>())),
-        ChangeNotifierProvider(create: (context) => TransactionProvider(context.read<TransactionRepository>())),
+        ChangeNotifierProvider(
+          create: (context) => UtxoTagProvider(context.read<UtxoRepository>()),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => TransactionProvider(context.read<TransactionRepository>()),
+        ),
 
         /// main 에서만 사용하는 모델
         if (_appEntryFlow == AppEntryFlow.main) ...{
@@ -194,7 +214,9 @@ class _CoconutWalletAppState extends State<CoconutWalletApp> {
                 if (_appEntryFlow != AppEntryFlow.main) {
                   return currentChild;
                 }
-                return AppGuard(child: DeepLinkListener(navigatorKey: _navigatorKey, child: currentChild));
+                return AppGuard(
+                  child: DeepLinkListener(navigatorKey: _navigatorKey, child: currentChild),
+                );
               },
               navigatorObservers: [
                 routeObserver,
@@ -280,9 +302,14 @@ class _CoconutWalletAppState extends State<CoconutWalletApp> {
                 // 인자가 있는 기본 화면들 (Privacy Screen 사용 ❌ - 각 화면 내부에서 설정/해제 합니다)
                 // 1. 주소 보기
                 '/receive-address':
-                    (context) => buildScreenWithArgs(context, (args) => ReceiveAddressScreen(id: args['id'])),
+                    (context) => buildScreenWithArgs(
+                      context,
+                      (args) => ReceiveAddressScreen(id: args['id']),
+                    ),
                 // 인자가 있는 기본 화면들 (Privacy Screen 사용)
-                '/address-list': (context) => buildScreenWithArgs(context, (args) => AddressListScreen(id: args['id'])),
+                '/address-list':
+                    (context) =>
+                        buildScreenWithArgs(context, (args) => AddressListScreen(id: args['id'])),
                 '/wallet-detail':
                     (context) => buildScreenWithArgs(
                       context,
@@ -291,15 +318,20 @@ class _CoconutWalletAppState extends State<CoconutWalletApp> {
                 '/wallet-backup-data':
                     (context) => buildScreenWithArgs(
                       context,
-                      (args) => WalletBackupDataScreen(id: args['id'], walletName: args['walletName']),
+                      (args) =>
+                          WalletBackupDataScreen(id: args['id'], walletName: args['walletName']),
                     ),
                 '/taproot-wallet-backup-data':
                     (context) => buildScreenWithArgs(
                       context,
-                      (args) => TaprootWalletBackupDataScreen(id: args['id'], walletName: args['walletName']),
+                      (args) => TaprootWalletBackupDataScreen(
+                        id: args['id'],
+                        walletName: args['walletName'],
+                      ),
                     ),
                 '/address-search':
-                    (context) => buildScreenWithArgs(context, (args) => AddressSearchScreen(id: args['id'])),
+                    (context) =>
+                        buildScreenWithArgs(context, (args) => AddressSearchScreen(id: args['id'])),
                 '/transaction-detail':
                     (context) => buildScreenWithArgs(
                       context,
@@ -320,6 +352,8 @@ class _CoconutWalletAppState extends State<CoconutWalletApp> {
                       context,
                       (args) => UnsignedTransactionQrScreen(walletName: args['walletName']),
                     ),
+                '/nfc-psbt-sign': (context) => const NfcPsbtSignScreen(),
+                '/nfc-card-setup': (context) => const NfcCardSetupScreen(),
                 '/send':
                     (context) => buildScreenWithArgs(
                       context,
@@ -333,15 +367,27 @@ class _CoconutWalletAppState extends State<CoconutWalletApp> {
                       ),
                     ),
                 '/merge-utxos':
-                    (context) => buildLoadingScreenWithArgs(context, (args) => UtxoMergeScreen(id: args['id'])),
-                '/split-utxo': (context) => buildScreenWithArgs(context, (args) => UtxoSplitScreen(id: args['id'])),
-                '/utxo-tag': (context) => buildScreenWithArgs(context, (args) => UtxoTagCrudScreen(id: args['id'])),
+                    (context) => buildLoadingScreenWithArgs(
+                      context,
+                      (args) => UtxoMergeScreen(id: args['id']),
+                    ),
+                '/split-utxo':
+                    (context) =>
+                        buildScreenWithArgs(context, (args) => UtxoSplitScreen(id: args['id'])),
+                '/utxo-tag':
+                    (context) =>
+                        buildScreenWithArgs(context, (args) => UtxoTagCrudScreen(id: args['id'])),
 
                 // 인자가 있고 로딩이 필요한 화면들
                 '/wallet-add-scanner':
                     (context) => buildLoadingScreenWithArgs(
                       context,
                       (args) => WalletAddScannerScreen(importSource: args['walletImportSource']),
+                    ),
+                '/nfc-wallet-add':
+                    (context) => buildScreenWithArgs(
+                      context,
+                      (args) => NfcWalletAddScreen(onNewWalletAdded: args['onNewWalletAdded']),
                     ),
 
                 '/wallet-info':
@@ -374,9 +420,15 @@ class _CoconutWalletAppState extends State<CoconutWalletApp> {
                       (args) => SendConfirmScreen(currentUnit: args['currentUnit']),
                     ),
                 '/utxo-list':
-                    (context) => buildLoadingScreenWithArgs(context, (args) => UtxoListScreen(id: args['id'])),
+                    (context) => buildLoadingScreenWithArgs(
+                      context,
+                      (args) => UtxoListScreen(id: args['id']),
+                    ),
                 '/utxo-overview':
-                    (context) => buildLoadingScreenWithArgs(context, (args) => UtxoOverviewScreen(id: args['id'])),
+                    (context) => buildLoadingScreenWithArgs(
+                      context,
+                      (args) => UtxoOverviewScreen(id: args['id']),
+                    ),
                 '/utxo-detail':
                     (context) => buildLoadingScreenWithArgs(
                       context,
@@ -386,7 +438,8 @@ class _CoconutWalletAppState extends State<CoconutWalletApp> {
                 '/transaction-draft':
                     (context) => buildScreenWithArgs(
                       context,
-                      (args) => TransactionDraftScreen(isSignedTabActive: args['isSignedTabActive']),
+                      (args) =>
+                          TransactionDraftScreen(isSignedTabActive: args['isSignedTabActive']),
                     ),
                 '/wallet-home-edit': (context) => const WalletHomeEditScreen(),
               },
@@ -402,13 +455,18 @@ class _CoconutWalletAppState extends State<CoconutWalletApp> {
   /// 화면 생성 헬퍼 메서드
   /// 1. 인자가 있는 화면
   Widget buildScreenWithArgs(BuildContext context, Widget Function(Map<String, dynamic>) builder) {
-    final Map<String, dynamic> args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>? ?? {};
+    final Map<String, dynamic> args =
+        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>? ?? {};
     return builder(args);
   }
 
   /// 2. CustomLoadingOverlay + 인자가 있는 화면
-  Widget buildLoadingScreenWithArgs(BuildContext context, Widget Function(Map<String, dynamic>) builder) {
-    final Map<String, dynamic> args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>? ?? {};
+  Widget buildLoadingScreenWithArgs(
+    BuildContext context,
+    Widget Function(Map<String, dynamic>) builder,
+  ) {
+    final Map<String, dynamic> args =
+        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>? ?? {};
     return CustomLoadingOverlay(child: builder(args));
   }
 }

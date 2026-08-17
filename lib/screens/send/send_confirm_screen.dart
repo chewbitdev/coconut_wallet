@@ -1,5 +1,6 @@
 import 'package:coconut_design_system/coconut_design_system.dart';
 import 'package:coconut_wallet/enums/fiat_enums.dart';
+import 'package:coconut_wallet/enums/wallet_enums.dart';
 import 'package:coconut_wallet/localization/strings.g.dart';
 import 'package:coconut_wallet/providers/preferences/preference_provider.dart';
 import 'package:coconut_wallet/providers/send_info_provider.dart';
@@ -27,8 +28,9 @@ class _SendConfirmScreenState extends State<SendConfirmScreen> {
   late SendConfirmViewModel _viewModel;
   late BitcoinUnit _currentUnit;
 
-  String get totalSendAmountText =>
-      _currentUnit.displayBitcoinAmount(UnitUtil.convertBitcoinToSatoshi(_viewModel.totalSendAmount ?? 0));
+  String get totalSendAmountText => _currentUnit.displayBitcoinAmount(
+    UnitUtil.convertBitcoinToSatoshi(_viewModel.totalSendAmount ?? 0),
+  );
 
   String get totalCostText => _currentUnit.displayBitcoinAmount(
     _viewModel.totalUsedAmount,
@@ -58,7 +60,9 @@ class _SendConfirmScreenState extends State<SendConfirmScreen> {
                           SendAmountHeader(
                             amountText: totalSendAmountText,
                             unit: _currentUnit,
-                            satoshiAmount: UnitUtil.convertBitcoinToSatoshi(viewModel.totalSendAmount ?? 0),
+                            satoshiAmount: UnitUtil.convertBitcoinToSatoshi(
+                              viewModel.totalSendAmount ?? 0,
+                            ),
                             totalCostAmountText: totalCostText,
                             onTap: _toggleUnit,
                           ),
@@ -84,11 +88,20 @@ class _SendConfirmScreenState extends State<SendConfirmScreen> {
                       viewModel.setTxWaitingForSign();
                       if (context.mounted) {
                         context.loaderOverlay.hide();
-                        Navigator.pushNamed(
-                          context,
-                          '/unsigned-transaction-qr',
-                          arguments: {'walletName': viewModel.walletName},
-                        );
+                        final walletImportSource =
+                            Provider.of<SendInfoProvider>(
+                              context,
+                              listen: false,
+                            ).walletImportSource;
+                        if (walletImportSource == WalletImportSource.nfcCard) {
+                          Navigator.pushNamed(context, '/nfc-psbt-sign');
+                        } else {
+                          Navigator.pushNamed(
+                            context,
+                            '/unsigned-transaction-qr',
+                            arguments: {'walletName': viewModel.walletName},
+                          );
+                        }
                       }
                     },
                     text: t.next,

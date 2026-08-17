@@ -292,7 +292,8 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                               _buildFeatureSectionIfEnabled(
                                 HomeFeatureType.analysis,
                                 () =>
-                                    viewModel.isLatestTxAnalysisRunning && viewModel.recentTransactionAnalysis == null
+                                    viewModel.isLatestTxAnalysisRunning &&
+                                            viewModel.recentTransactionAnalysis == null
                                         ? _buildAnalysisSkeleton()
                                         : _buildAnalysis(),
                               ),
@@ -384,7 +385,8 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
       if (!context.mounted) return;
 
       if (_viewModel.isReviewScreenVisible) {
-        var animationController = BottomSheet.createAnimationController(this)..duration = const Duration(seconds: 2);
+        var animationController = BottomSheet.createAnimationController(this)
+          ..duration = const Duration(seconds: 2);
         await CommonBottomSheets.showBottomSheet_100(
           context: context,
           child: const UserExperienceSurveyBottomSheet(),
@@ -502,7 +504,10 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                         borderRadius: BorderRadius.circular(CoconutStyles.radius_100),
                         color: CoconutColors.gray800,
                       ),
-                      child: Text('0.0000 0000 BTC', style: CoconutTypography.heading3_21_NumberBold),
+                      child: Text(
+                        '0.0000 0000 BTC',
+                        style: CoconutTypography.heading3_21_NumberBold,
+                      ),
                     ),
                   ),
                 ],
@@ -536,8 +541,10 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                     children: [
                       Selector<WalletHomeViewModel, Tuple2<List<int>, bool>>(
                         selector:
-                            (_, viewModel) =>
-                                Tuple2(viewModel.excludedFromTotalBalanceWalletIds, viewModel.isFiatBalanceHidden),
+                            (_, viewModel) => Tuple2(
+                              viewModel.excludedFromTotalBalanceWalletIds,
+                              viewModel.isFiatBalanceHidden,
+                            ),
                         builder: (context, data, child) {
                           final excludedIds = data.item1;
                           final isFiatBalanceHidden = data.item2;
@@ -548,10 +555,12 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                                       .map((entry) => entry.value as int)
                                       .fold<int>(0, (current, element) => current + element)
                                   : Map.fromEntries(
-                                    _viewModel.walletBalanceMap.entries.where(
-                                      (entry) => !excludedIds.contains(entry.key),
-                                    ),
-                                  ).values.map((e) => e.current).fold(0, (current, element) => current + element);
+                                        _viewModel.walletBalanceMap.entries.where(
+                                          (entry) => !excludedIds.contains(entry.key),
+                                        ),
+                                      ).values
+                                      .map((e) => e.current)
+                                      .fold(0, (current, element) => current + element);
                           return Visibility(
                             maintainSize: true,
                             maintainAnimation: true,
@@ -559,7 +568,9 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                             visible: !isFiatBalanceHidden,
                             child: FiatPrice(
                               satoshiAmount: balance,
-                              textStyle: CoconutTypography.body3_12_Number.setColor(CoconutColors.gray350),
+                              textStyle: CoconutTypography.body3_12_Number.setColor(
+                                CoconutColors.gray350,
+                              ),
                             ),
                           );
                         },
@@ -579,8 +590,13 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                             fit: BoxFit.scaleDown,
                             child: Row(
                               children: [
-                                if (!isBalanceHidden && fakeBalanceTotalAmount == null && currentUnit.isBip177Unit) ...[
-                                  Text(currentUnit.symbol, style: CoconutTypography.heading3_21_NumberBold),
+                                if (!isBalanceHidden &&
+                                    fakeBalanceTotalAmount == null &&
+                                    currentUnit.isBip177Unit) ...[
+                                  Text(
+                                    currentUnit.symbol,
+                                    style: CoconutTypography.heading3_21_NumberBold,
+                                  ),
                                   CoconutLayout.spacing_50w,
                                 ],
                                 isBalanceHidden
@@ -609,7 +625,9 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                                     : FittedBox(
                                       alignment: Alignment.centerLeft,
                                       child: Selector<WalletHomeViewModel, List<int>>(
-                                        selector: (_, viewModel) => viewModel.excludedFromTotalBalanceWalletIds,
+                                        selector:
+                                            (_, viewModel) =>
+                                                viewModel.excludedFromTotalBalanceWalletIds,
                                         builder: (context, excludedIds, child) {
                                           // 총 잔액에서 숨기기 설정된 지갑 ID는 합에서 제외
                                           final filteredBalanceMap = Map.fromEntries(
@@ -629,9 +647,8 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                                             prevValue: prevValue,
                                             value: currentValue,
                                             currentUnit: currentUnit,
-                                            textStyle: CoconutTypography.heading3_21_NumberBold.merge(
-                                              const TextStyle(height: 1.4),
-                                            ),
+                                            textStyle: CoconutTypography.heading3_21_NumberBold
+                                                .merge(const TextStyle(height: 1.4)),
                                           );
                                         },
                                       ),
@@ -640,7 +657,10 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                                     fakeBalanceTotalAmount == null &&
                                     !currentUnit.isBip177Unit) ...[
                                   CoconutLayout.spacing_50w,
-                                  Text(currentUnit.symbol, style: CoconutTypography.heading3_21_NumberBold),
+                                  Text(
+                                    currentUnit.symbol,
+                                    style: CoconutTypography.heading3_21_NumberBold,
+                                  ),
                                 ],
                               ],
                             ),
@@ -753,7 +773,9 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                         child: Center(
                           child: Text(
                             t.receive,
-                            style: CoconutTypography.body3_12.setColor(CoconutColors.white.withValues(alpha: 0.3)),
+                            style: CoconutTypography.body3_12.setColor(
+                              CoconutColors.white.withValues(alpha: 0.3),
+                            ),
                           ),
                         ),
                       ),
@@ -785,7 +807,9 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                         child: Center(
                           child: Text(
                             t.send,
-                            style: CoconutTypography.body3_12.setColor(CoconutColors.white.withValues(alpha: 0.3)),
+                            style: CoconutTypography.body3_12.setColor(
+                              CoconutColors.white.withValues(alpha: 0.3),
+                            ),
                           ),
                         ),
                       ),
@@ -805,7 +829,11 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
     // TODO: 실제 특정 id(대표지갑)의 SyncState와 연동-> 대표지갑 sync가 충족되지 않으면 [보내기] 불가하도록 개선, 아래 조건문도 변경이 필요함
     if (walletUpdateInfo.balance == WalletSyncState.completed &&
         walletUpdateInfo.transaction == WalletSyncState.completed) {
-      CoconutToast.showToast(isVisibleIcon: true, context: context, text: t.toast.fetching_onchain_data);
+      CoconutToast.showToast(
+        isVisibleIcon: true,
+        context: context,
+        text: t.toast.fetching_onchain_data,
+      );
       return false;
     }
 
@@ -826,24 +854,38 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
     }
 
     // walletOrder에 있는 순서대로 매칭된 첫 번째 지갑의 id
-    final targetId = walletOrder.firstWhere((id) => id == firstWallet.id, orElse: () => firstWallet.id);
+    final targetId = walletOrder.firstWhere(
+      (id) => id == firstWallet.id,
+      orElse: () => firstWallet.id,
+    );
 
     Navigator.of(context).pushNamed("/receive-address", arguments: {"id": targetId});
   }
 
-  Future<void> _onTapSend(List<int> walletOrder, {String? bitcoinUri, bool shouldBypassSyncCheck = false}) async {
+  Future<void> _onTapSend(
+    List<int> walletOrder, {
+    String? bitcoinUri,
+    bool shouldBypassSyncCheck = false,
+  }) async {
     final firstWallet = _viewModel.walletItemList.firstOrNull;
     if (firstWallet == null) {
       await Navigator.pushNamed(
         context,
         '/send',
-        arguments: {'walletId': null, 'sendEntryPoint': SendEntryPoint.home, 'initialBitcoinUri': bitcoinUri},
+        arguments: {
+          'walletId': null,
+          'sendEntryPoint': SendEntryPoint.home,
+          'initialBitcoinUri': bitcoinUri,
+        },
       );
       return;
     }
 
     // walletOrder에 있는 순서대로 매칭된 첫 번째 지갑의 id
-    final targetId = walletOrder.firstWhere((id) => id == firstWallet.id, orElse: () => firstWallet.id);
+    final targetId = walletOrder.firstWhere(
+      (id) => id == firstWallet.id,
+      orElse: () => firstWallet.id,
+    );
 
     if (!shouldBypassSyncCheck && !_checkStateAndShowToast(targetId)) return;
 
@@ -854,7 +896,11 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
       await Navigator.pushNamed(
         context,
         '/send',
-        arguments: {'walletId': targetId, 'sendEntryPoint': SendEntryPoint.home, 'initialBitcoinUri': bitcoinUri},
+        arguments: {
+          'walletId': targetId,
+          'sendEntryPoint': SendEntryPoint.home,
+          'initialBitcoinUri': bitcoinUri,
+        },
       );
       return;
     }
@@ -880,7 +926,11 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
     Navigator.pushNamed(
       context,
       '/send',
-      arguments: {'walletId': targetId, 'sendEntryPoint': SendEntryPoint.home, 'selectedUtxoList': result},
+      arguments: {
+        'walletId': targetId,
+        'sendEntryPoint': SendEntryPoint.home,
+        'selectedUtxoList': result,
+      },
     );
   }
 
@@ -907,19 +957,28 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: Alignment.centerLeft,
-                        child: Text(t.wallet_home_screen.view_all_wallets, style: CoconutTypography.body2_14),
+                        child: Text(
+                          t.wallet_home_screen.view_all_wallets,
+                          style: CoconutTypography.body2_14,
+                        ),
                       ),
                     ),
                     Row(
                       children: [
                         CoconutLayout.spacing_200w,
-                        Text(t.wallet_list.wallet_count(count: walletCount), style: CoconutTypography.body3_12),
+                        Text(
+                          t.wallet_list.wallet_count(count: walletCount),
+                          style: CoconutTypography.body3_12,
+                        ),
                         CoconutLayout.spacing_200w,
                         SvgPicture.asset(
                           'assets/svg/arrow-right.svg',
                           width: 6,
                           height: 10,
-                          colorFilter: const ColorFilter.mode(CoconutColors.gray400, BlendMode.srcIn),
+                          colorFilter: const ColorFilter.mode(
+                            CoconutColors.gray400,
+                            BlendMode.srcIn,
+                          ),
                         ),
                       ],
                     ),
@@ -944,7 +1003,10 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
       child: Container(
         margin: const EdgeInsets.only(top: 12, left: 20, right: 20),
         padding: const EdgeInsets.symmetric(vertical: 8),
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: CoconutColors.gray800),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: CoconutColors.gray800,
+        ),
         child: Column(
           children: List.generate(walletList.length, (index) {
             final wallet = walletList[index];
@@ -974,7 +1036,13 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
     int? fakeBalance,
     bool isLastItem,
   ) {
-    return _getWalletRowItem(Key(wallet.id.toString()), wallet, animatedBalanceData, fakeBalance, isLastItem);
+    return _getWalletRowItem(
+      Key(wallet.id.toString()),
+      wallet,
+      animatedBalanceData,
+      fakeBalance,
+      isLastItem,
+    );
   }
 
   Widget _getWalletRowItem(
@@ -998,7 +1066,9 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
     final taprootStyle = TaprootCardStyle.from(walletItem);
 
     return Selector2<PreferenceProvider, WalletHomeViewModel, Tuple2<BitcoinUnit, bool>>(
-      selector: (_, preferenceProvider, viewModel) => Tuple2(preferenceProvider.currentUnit, viewModel.isBalanceHidden),
+      selector:
+          (_, preferenceProvider, viewModel) =>
+              Tuple2(preferenceProvider.currentUnit, viewModel.isBalanceHidden),
       builder: (context, data, child) {
         final currentUnit = data.item1;
         final isBalanceHidden = data.item2;
@@ -1014,7 +1084,10 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
           fakeBalance: fakeBalance,
           walletImportSource: walletImportSource,
           currentUnit: currentUnit,
-          iconGradientColors: signers != null ? ColorUtil.getGradientColors(signers) : taprootStyle?.iconGradientColors,
+          iconGradientColors:
+              signers != null
+                  ? ColorUtil.getGradientColors(signers)
+                  : taprootStyle?.iconGradientColors,
           entryPoint: kEntryPointWalletHome,
         );
       },
@@ -1067,7 +1140,10 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
               ),
               CoconutLayout.spacing_200h,
               Container(
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: CoconutColors.black),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: CoconutColors.black,
+                ),
                 child: Center(
                   child: Selector2<
                     PreferenceProvider,
@@ -1085,11 +1161,14 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                       final showRecentInitialLoading = data.item2;
                       final ordered = data.item3;
 
-                      if (ordered.isEmpty || _viewModel.isBalanceHidden || _viewModel.fakeBalanceTotalAmount != null) {
+                      if (ordered.isEmpty ||
+                          _viewModel.isBalanceHidden ||
+                          _viewModel.fakeBalanceTotalAmount != null) {
                         return Container(
                           padding: const EdgeInsets.symmetric(horizontal: 20),
                           child: _buildEmptyRecentTransactions(
-                            (_viewModel.shouldShowLoadingIndicator && _viewModel.walletItemList.isNotEmpty) ||
+                            (_viewModel.shouldShowLoadingIndicator &&
+                                    _viewModel.walletItemList.isNotEmpty) ||
                                 showRecentInitialLoading,
                           ),
                         );
@@ -1098,7 +1177,11 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                       return ordered.length == 1
                           ? Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: _buildRecentTransactionCard(ordered.first.item1, ordered.first.item2, currentUnit),
+                            child: _buildRecentTransactionCard(
+                              ordered.first.item1,
+                              ordered.first.item2,
+                              currentUnit,
+                            ),
                           )
                           : CarouselSlider(
                             carouselController: _carouselController,
@@ -1129,7 +1212,9 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
               Selector<WalletHomeViewModel, int>(
                 selector: (_, viewModel) => viewModel.orderedRecentTransactions.length,
                 builder: (context, indicatorCount, child) {
-                  if (indicatorCount <= 1 || _viewModel.isBalanceHidden || _viewModel.fakeBalanceTotalAmount != null) {
+                  if (indicatorCount <= 1 ||
+                      _viewModel.isBalanceHidden ||
+                      _viewModel.fakeBalanceTotalAmount != null) {
                     return Container();
                   }
 
@@ -1144,7 +1229,9 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                           return AnimatedContainer(
                             duration: const Duration(milliseconds: 300),
                             curve: Curves.easeInOut,
-                            margin: EdgeInsets.symmetric(horizontal: _recentTransactionCurrentPage == index ? 2 : 4),
+                            margin: EdgeInsets.symmetric(
+                              horizontal: _recentTransactionCurrentPage == index ? 2 : 4,
+                            ),
                             width: _recentTransactionCurrentPage == index ? 12 : 8,
                             height: 8,
                             decoration: BoxDecoration(
@@ -1168,14 +1255,21 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
     );
   }
 
-  Widget _buildRecentTransactionCard(int walletId, TransactionRecord transaction, BitcoinUnit currentUnit) {
+  Widget _buildRecentTransactionCard(
+    int walletId,
+    TransactionRecord transaction,
+    BitcoinUnit currentUnit,
+  ) {
     final walletName = _viewModel.getWalletById(walletId).name;
 
     Widget buildTxRow(TransactionRecord transaction) {
       final bool isReceived = transaction.transactionType == TransactionType.received;
       final DateTime txDate = transaction.getDateTimeToDisplay()!.toLocal();
       final List<String> transactionTimeStamp = DateTimeUtil.formatTimestamp(txDate);
-      final String formattedAmount = currentUnit.formatAmountWithSign(transaction.amount, isPositive: isReceived);
+      final String formattedAmount = currentUnit.formatAmountWithSign(
+        transaction.amount,
+        isPositive: isReceived,
+      );
       final status = TransactionUtil.getStatus(transaction);
       final String iconSource = TransactionUtil.getStatusIconAsset(status);
 
@@ -1200,18 +1294,28 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                         children: [
                           Text(
                             transactionTimeStamp[0],
-                            style: CoconutTypography.body3_12_Number.setColor(CoconutColors.gray400),
+                            style: CoconutTypography.body3_12_Number.setColor(
+                              CoconutColors.gray400,
+                            ),
                           ),
                           CoconutLayout.spacing_50w,
-                          Text('|', style: CoconutTypography.caption_10.setColor(CoconutColors.gray400)),
+                          Text(
+                            '|',
+                            style: CoconutTypography.caption_10.setColor(CoconutColors.gray400),
+                          ),
                           CoconutLayout.spacing_50w,
                           Text(
                             transactionTimeStamp[1],
-                            style: CoconutTypography.body3_12_Number.setColor(CoconutColors.gray400),
+                            style: CoconutTypography.body3_12_Number.setColor(
+                              CoconutColors.gray400,
+                            ),
                           ),
                         ],
                       ),
-                      Text(walletName, style: CoconutTypography.body3_12.setColor(CoconutColors.gray400)),
+                      Text(
+                        walletName,
+                        style: CoconutTypography.body3_12.setColor(CoconutColors.gray400),
+                      ),
                     ],
                   ),
                 ],
@@ -1334,7 +1438,10 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                   children: [
                     SvgPicture.asset('assets/svg/search-not-found.svg', width: 16, height: 16),
                     CoconutLayout.spacing_200w,
-                    Text(t.tx_not_found, style: CoconutTypography.body3_12.setColor(CoconutColors.gray400)),
+                    Text(
+                      t.tx_not_found,
+                      style: CoconutTypography.body3_12.setColor(CoconutColors.gray400),
+                    ),
                   ],
                 ),
       ),
@@ -1390,7 +1497,8 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                             _viewModel.setAnalysisTransactionType(analysisTransactionType);
                           },
                           initialPeriodPreset: _viewModel.analysisPeriod,
-                          initialAnalysisTransactionType: _viewModel.selectedAnalysisTransactionType,
+                          initialAnalysisTransactionType:
+                              _viewModel.selectedAnalysisTransactionType,
                         ),
                       );
                     },
@@ -1405,16 +1513,24 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                   Container(
                     width: MediaQuery.sizeOf(context).width,
                     padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: CoconutColors.gray800),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      color: CoconutColors.gray800,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(t.wallet_home_screen.no_change_in_amount, style: CoconutTypography.body2_14),
+                        Text(
+                          t.wallet_home_screen.no_change_in_amount,
+                          style: CoconutTypography.body2_14,
+                        ),
                         CoconutLayout.spacing_1500h,
                         Center(
                           child: Text(
                             stayHumbleStackSats,
-                            style: CoconutTypography.body1_16_NumberBold.setColor(CoconutColors.gray600),
+                            style: CoconutTypography.body1_16_NumberBold.setColor(
+                              CoconutColors.gray600,
+                            ),
                           ),
                         ),
 
@@ -1444,7 +1560,9 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                                     alignment: Alignment.centerLeft,
                                     child: Row(
                                       children: [
-                                        if (_viewModel.recentTransactionAnalysis!.shouldShowTitleAmount)
+                                        if (_viewModel
+                                            .recentTransactionAnalysis!
+                                            .shouldShowTitleAmount)
                                           Text(
                                             _viewModel.recentTransactionAnalysis!.titleString,
                                             style: CoconutTypography.body2_14_NumberBold,
@@ -1466,7 +1584,8 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                             ),
                             CoconutLayout.spacing_300h,
                             if (_viewModel.recentTransactionAnalysis!.receivedTxs.isNotEmpty &&
-                                _viewModel.selectedAnalysisTransactionType != AnalysisTransactionType.onlySent) ...[
+                                _viewModel.selectedAnalysisTransactionType !=
+                                    AnalysisTransactionType.onlySent) ...[
                               _buildAnalysisTransactionRow(
                                 _viewModel.recentTransactionAnalysis!.receivedTxs.length,
                                 _viewModel.recentTransactionAnalysis!.receivedAmount,
@@ -1475,7 +1594,8 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                               ),
                             ],
                             if (_viewModel.recentTransactionAnalysis!.sentTxs.isNotEmpty &&
-                                _viewModel.selectedAnalysisTransactionType != AnalysisTransactionType.onlyReceived) ...[
+                                _viewModel.selectedAnalysisTransactionType !=
+                                    AnalysisTransactionType.onlyReceived) ...[
                               _buildAnalysisTransactionRow(
                                 _viewModel.recentTransactionAnalysis!.sentTxs.length,
                                 _viewModel.recentTransactionAnalysis!.sentAmount,
@@ -1484,7 +1604,8 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                               ),
                             ],
                             if (_viewModel.recentTransactionAnalysis!.selfTxs.isNotEmpty &&
-                                _viewModel.selectedAnalysisTransactionType != AnalysisTransactionType.onlyReceived) ...[
+                                _viewModel.selectedAnalysisTransactionType !=
+                                    AnalysisTransactionType.onlyReceived) ...[
                               _buildAnalysisTransactionRow(
                                 _viewModel.recentTransactionAnalysis!.selfTxs.length,
                                 _viewModel.recentTransactionAnalysis!.selfAmount,
@@ -1538,7 +1659,12 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
     );
   }
 
-  Widget _buildAnalysisTransactionRow(int count, int amount, TransactionType type, BitcoinUnit currentUnit) {
+  Widget _buildAnalysisTransactionRow(
+    int count,
+    int amount,
+    TransactionType type,
+    BitcoinUnit currentUnit,
+  ) {
     String getIconPath() {
       switch (type) {
         case TransactionType.received:
@@ -1578,7 +1704,12 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
         if (type == TransactionType.self) ...[
           Align(
             alignment: Alignment.centerRight,
-            child: Text(t.fee, style: CoconutTypography.caption_10.setColor(CoconutColors.gray400).copyWith(height: 1)),
+            child: Text(
+              t.fee,
+              style: CoconutTypography.caption_10
+                  .setColor(CoconutColors.gray400)
+                  .copyWith(height: 1),
+            ),
           ),
         ],
         CoconutLayout.spacing_400h,
@@ -1605,7 +1736,10 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                 mainAxisAlignment: MainAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('최근 30일 • 보내기', style: CoconutTypography.body3_12.setColor(CoconutColors.gray400)),
+                  Text(
+                    '최근 30일 • 보내기',
+                    style: CoconutTypography.body3_12.setColor(CoconutColors.gray400),
+                  ),
                   CoconutLayout.spacing_100w,
                   SvgPicture.asset(
                     'assets/svg/caret-down.svg',
@@ -1657,6 +1791,27 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
     });
 
     if (_resultOfSyncFromVault == null) return;
+  }
+
+  void _goToNfcAddScreen() async {
+    Navigator.pop(context);
+    final ResultOfSyncFromVault? addResult =
+        (await Navigator.pushNamed(
+              context,
+              '/nfc-wallet-add',
+              arguments: {
+                'onNewWalletAdded': (scanResult) {
+                  setState(() {
+                    _resultOfSyncFromVault = scanResult;
+                  });
+                },
+              },
+            ))
+            as ResultOfSyncFromVault?;
+
+    setState(() {
+      _resultOfSyncFromVault = addResult;
+    });
   }
 
   void _onAddWalletPressed() {
@@ -1731,6 +1886,12 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                                 WalletImportSource.krux,
                               ),
                             ),
+                            Expanded(
+                              child: _buildWalletIconShrinkButton(
+                                _goToNfcAddScreen,
+                                WalletImportSource.nfcCard,
+                              ),
+                            ),
                           ],
                         ),
                         CoconutLayout.spacing_400h,
@@ -1772,14 +1933,20 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                             padding: EdgeInsets.zero,
                             icon: SvgPicture.asset(
                               'assets/svg/close-bold.svg',
-                              colorFilter: ColorFilter.mode(CoconutColors.onPrimary(Brightness.dark), BlendMode.srcIn),
+                              colorFilter: ColorFilter.mode(
+                                CoconutColors.onPrimary(Brightness.dark),
+                                BlendMode.srcIn,
+                              ),
                               width: 14,
                               height: 14,
                             ),
                           ),
                         ),
                         const Spacer(),
-                        Text(t.wallet_add_scanner_screen.add_wallet, style: CoconutTypography.heading4_18),
+                        Text(
+                          t.wallet_add_scanner_screen.add_wallet,
+                          style: CoconutTypography.heading4_18,
+                        ),
                         const Spacer(),
                         const SizedBox(width: 40),
                       ],
@@ -1837,7 +2004,10 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: Alignment.centerLeft,
-                        child: Text(message, style: CoconutTypography.body3_12_Bold.setColor(CoconutColors.hotPink)),
+                        child: Text(
+                          message,
+                          style: CoconutTypography.body3_12_Bold.setColor(CoconutColors.hotPink),
+                        ),
                       ),
                     ),
                   ],
@@ -1879,8 +2049,10 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
     return SliverToBoxAdapter(
       child: AnimatedSwitcher(
         transitionBuilder:
-            (child, animation) =>
-                FadeTransition(opacity: animation, child: SizeTransition(sizeFactor: animation, child: child)),
+            (child, animation) => FadeTransition(
+              opacity: animation,
+              child: SizeTransition(sizeFactor: animation, child: child),
+            ),
         duration: const Duration(milliseconds: 300),
         child:
             viewModel.shouldShowLoadingIndicator && viewModel.walletItemList.isNotEmpty
@@ -1916,7 +2088,8 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
 
   Widget _buildDropdownMenu() {
     final bool showGlossary =
-        context.read<PreferenceProvider>().isKorean || context.read<PreferenceProvider>().isJapanese;
+        context.read<PreferenceProvider>().isKorean ||
+        context.read<PreferenceProvider>().isJapanese;
     return Positioned(
       top: _dropdownButtonPosition.dy + _dropdownButtonSize.height,
       right: 20,
@@ -2027,7 +2200,11 @@ class _WalletHomeScreenState extends State<WalletHomeScreen> with TickerProvider
                   children: [
                     SvgPicture.asset(scanType.externalWalletIconPath),
                     CoconutLayout.spacing_100h,
-                    Text(scanType.displayName, style: CoconutTypography.body2_14, textAlign: TextAlign.center),
+                    Text(
+                      scanType.displayName,
+                      style: CoconutTypography.body2_14,
+                      textAlign: TextAlign.center,
+                    ),
                   ],
                 ),
               ),

@@ -2,7 +2,10 @@ import 'package:coconut_lib/coconut_lib.dart';
 import 'package:coconut_wallet/enums/wallet_enums.dart';
 import 'package:coconut_wallet/localization/strings.g.dart';
 
-String getNextThirdPartyWalletName(WalletImportSource walletImportSource, List<String> walletNames) {
+String getNextThirdPartyWalletName(
+  WalletImportSource walletImportSource,
+  List<String> walletNames,
+) {
   assert(walletImportSource != WalletImportSource.coconutVault);
   String baseName = _getThirdPartyDefaultName(walletImportSource);
   final regex = RegExp('^$baseName(?: (\\d+))?\$');
@@ -45,6 +48,8 @@ String _getThirdPartyDefaultName(WalletImportSource walletImportSource) {
       return t.third_party.cold_card;
     case WalletImportSource.krux:
       return t.third_party.krux;
+    case WalletImportSource.nfcCard:
+      return t.third_party.nfc_card;
     case WalletImportSource.extendedPublicKey:
     case WalletImportSource.descriptor:
       return NetworkType.currentNetworkType == NetworkType.mainnet

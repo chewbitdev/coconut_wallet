@@ -19,7 +19,12 @@ class WalletAddService {
     return createWalletFromJson(json: json, name: name, walletImportSource: walletImportSource);
   }
 
-  WatchOnlyWallet createExtendedPublicKeyWallet(String extendedPublicKey, String name, String? masterFingerPrint) {
+  WatchOnlyWallet createExtendedPublicKeyWallet(
+    String extendedPublicKey,
+    String name,
+    String? masterFingerPrint, {
+    WalletImportSource walletImportSource = WalletImportSource.extendedPublicKey,
+  }) {
     final singleSigWallet = SingleSignatureWallet.fromExtendedPublicKey(
       AddressType.p2wpkh,
       extendedPublicKey,
@@ -32,7 +37,7 @@ class WalletAddService {
       singleSigWallet.descriptor,
       null,
       null,
-      WalletImportSource.extendedPublicKey.name,
+      walletImportSource.name,
     );
   }
 
@@ -41,7 +46,15 @@ class WalletAddService {
       descriptor,
       ignoreChecksum: !DescriptorUtil.hasDescriptorChecksum(descriptor),
     );
-    return WatchOnlyWallet(name, 0, 0, singleSigWallet.descriptor, null, null, WalletImportSource.descriptor.name);
+    return WatchOnlyWallet(
+      name,
+      0,
+      0,
+      singleSigWallet.descriptor,
+      null,
+      null,
+      WalletImportSource.descriptor.name,
+    );
   }
 
   WatchOnlyWallet createWalletFromUR({
@@ -68,7 +81,15 @@ class WalletAddService {
       FileLogger.log(className, methodName, 'convertKeysToString completed $jsonCompatibleMap');
       final singleSigWallet = SingleSignatureWallet.fromCryptoAccountPayload(jsonCompatibleMap);
       FileLogger.log(className, methodName, 'SingleSignatureWallet.fromCryptoAccountPayload');
-      return WatchOnlyWallet(name, 0, 0, singleSigWallet.descriptor, null, null, walletImportSource.name);
+      return WatchOnlyWallet(
+        name,
+        0,
+        0,
+        singleSigWallet.descriptor,
+        null,
+        null,
+        walletImportSource.name,
+      );
     } catch (e, stackTrace) {
       FileLogger.error(className, methodName, 'failed: $e', stackTrace);
       rethrow;
@@ -102,7 +123,15 @@ class WalletAddService {
     try {
       if (descriptor != null) {
         final singleSigWallet = SingleSignatureWallet.fromDescriptor(descriptor);
-        return WatchOnlyWallet(name, 0, 0, singleSigWallet.descriptor, null, null, walletImportSource.name);
+        return WatchOnlyWallet(
+          name,
+          0,
+          0,
+          singleSigWallet.descriptor,
+          null,
+          null,
+          walletImportSource.name,
+        );
       }
     } catch (e) {
       // descriptor 파싱 실패 시 xpub으로 지갑 생성
